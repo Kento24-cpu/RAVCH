@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+const { currentPath = '/' } = Astro.props;
 ---
 
 <button id="sidebar-open" class="fixed text-3xl bg-secondary dark:bg-secondary-dark text-white rounded p-2 top-4 left-4 cursor-pointer transition-transform hover:scale-105 z-50 lg:hidden">
@@ -21,27 +22,27 @@ import { Icon } from "astro-icon/components";
 
   <nav class="flex flex-col gap-3">
     <a href="/"
-      class="sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 text-text-dark transition-colors hover:bg-accent hover:text-primary">
+      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " + (currentPath === '/' ? 'bg-accent text-primary' : 'text-text-dark hover:bg-accent hover:text-primary')}>
       <span class="text-xl"><Icon name="heroicons:home-solid" /></span>
       Pagina Principal
     </a>
     <a href="/about"
-      class="sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 text-text-dark transition-colors hover:bg-accent hover:text-primary">
+      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " + (currentPath.startsWith('/about') ? 'bg-accent text-primary' : 'text-text-dark hover:bg-accent hover:text-primary')}>
       <span class="text-xl"><Icon name="heroicons:user-group-16-solid" /></span>
       Sobre nosotros
     </a>
     <a href="/eventos"
-      class="sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 text-text-dark transition-colors hover:bg-accent hover:text-primary">
+      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " + (currentPath.startsWith('/eventos') ? 'bg-accent text-primary' : 'text-text-dark hover:bg-accent hover:text-primary')}>
       <span class="text-xl"><Icon name="heroicons:calendar-20-solid" /></span>
       Eventos
     </a>
     <a href="/mapa"
-      class="sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 text-text-dark transition-colors hover:bg-accent hover:text-primary">
+      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " + (currentPath.startsWith('/mapa') ? 'bg-accent text-primary' : 'text-text-dark hover:bg-accent hover:text-primary')}>
       <span class="text-xl"><Icon name="heroicons:map-20-solid" /></span>
       Mapa
     </a>
     <a href="/social"
-      class="sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 text-text-dark transition-colors hover:bg-accent hover:text-primary">
+      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " + (currentPath.startsWith('/social') ? 'bg-accent text-primary' : 'text-text-dark hover:bg-accent hover:text-primary')}>
       <span class="text-xl"><Icon name="heroicons:camera-20-solid" /></span>
       Redes Sociales
     </a>
@@ -54,4 +55,3 @@ import { Icon } from "astro-icon/components";
     <span>Modo Oscuro</span>
   </button>
 </div>
-

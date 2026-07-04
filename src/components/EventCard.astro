@@ -1,0 +1,47 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  icon: string;
+  title: string;
+  badge: string;
+  date: string;
+  time: string;
+  location: string;
+  description: string;
+  revealDelay?: string;
+}
+
+const { icon, title, badge, date, time, location, description, revealDelay = "0" } = Astro.props;
+---
+
+<div class="rounded-2xl p-6 bg-surface dark:bg-surface-dark shadow-md border border-border dark:border-border-dark transition-all hover:shadow-lg hover:-translate-y-1" data-reveal data-reveal-delay={revealDelay}>
+  <div class="flex items-start gap-4">
+    <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center text-2xl">
+      <Icon name={icon} class="text-accent" />
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <h2 class="text-lg font-bold text-primary dark:text-primary-dark truncate">{title}</h2>
+        <span class="flex-shrink-0 px-2.5 py-0.5 rounded-full bg-accent/20 text-accent text-xs font-semibold">
+          {badge}
+        </span>
+      </div>
+      <p class="text-sm text-text-muted dark:text-text-muted-dark flex items-center gap-1.5 mt-1">
+        <Icon name="heroicons:calendar-days-20-solid" class="flex-shrink-0" />
+        {date}
+      </p>
+      <p class="text-sm text-text-muted dark:text-text-muted-dark flex items-center gap-1.5">
+        <Icon name="heroicons:clock-20-solid" class="flex-shrink-0" />
+        {time}
+      </p>
+      <p class="text-sm text-text-muted dark:text-text-muted-dark flex items-center gap-1.5">
+        <Icon name="heroicons:map-pin-20-solid" class="flex-shrink-0" />
+        {location}
+      </p>
+      <p class="text-text dark:text-text-dark mt-3 leading-relaxed text-sm">
+        {description}
+      </p>
+    </div>
+  </div>
+</div>

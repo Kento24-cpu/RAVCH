@@ -2,17 +2,18 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import { Icon } from "astro-icon/components";
 const pageTitle = "RAVCH | Ubicacion"
+const pageDescription = "Visítanos en nuestro local de culto en Chinandega, Nicaragua. Conoce nuestra dirección y cómo llegar."
 ---
 
-<BaseLayout pageTitle={ pageTitle }>
+<BaseLayout {pageTitle} {pageDescription}>
   <div class="max-w-4xl mx-auto">
     <h1 class="font-bold text-3xl text-primary dark:text-primary-dark text-center mb-4">
       Ubicación
     </h1>
-    <p class="text-center text-text dark:text-text-dark mb-8">
+    <p class="text-center text-text dark:text-text-dark mb-8" data-reveal>
       Visítanos en nuestro local de culto. Estamos ubicados en Chinandega, Nicaragua.
     </p>
-    <div class="rounded-2xl overflow-hidden shadow-md border border-border dark:border-border-dark">
+    <div class="rounded-2xl overflow-hidden shadow-md border border-border dark:border-border-dark" data-reveal>
       <iframe
         src="https://www.google.com/maps?q=12.6154,-87.1336&z=15&output=embed"
         width="100%"
@@ -23,7 +24,7 @@ const pageTitle = "RAVCH | Ubicacion"
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
     </div>
-    <div class="mt-4 text-center">
+    <div class="mt-4 text-center" data-reveal>
       <a
         href="https://www.google.com/maps/dir/?api=1&destination=12.6154,-87.1336"
         target="_blank"

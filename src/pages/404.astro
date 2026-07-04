@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { Icon } from "astro-icon/components";
+const pageTitle = "RAVCH | Página no encontrada"
+const pageDescription = "La página que buscas no existe. Regresa al inicio."
+---
+
+<BaseLayout {pageTitle} {pageDescription}>
+  <div class="max-w-lg mx-auto text-center py-16">
+    <div class="w-20 h-20 rounded-2xl bg-accent/20 flex items-center justify-center text-4xl mx-auto mb-6">
+      <Icon name="heroicons:magnifying-glass-20-solid" class="text-accent" />
+    </div>
+    <h1 class="font-bold text-3xl text-primary dark:text-primary-dark mb-4">
+      404 — Página no encontrada
+    </h1>
+    <p class="text-text dark:text-text-dark mb-8 leading-relaxed">
+      La página que estás buscando no existe o fue movida.
+      Verifica la dirección o vuelve al inicio.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover transition-all hover:scale-105 shadow-md"
+    >
+      <Icon name="heroicons:home-20-solid" class="text-lg" />
+      Volver al inicio
+    </a>
+  </div>
+</BaseLayout>

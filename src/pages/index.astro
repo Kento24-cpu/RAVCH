@@ -7,10 +7,11 @@ import VerseDay from "../components/VerseDay.astro"
 import { Icon } from "astro-icon/components";
 
 const pageTitle = "Rios de Agua Viva Chinandega"
+const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua Viva Chinandega. Conoce nuestros horarios de culto, transmisiones en vivo y versículo del día."
 ---
 
-<BaseLayout pageTitle={ pageTitle }>
-  <section class="mb-12">
+<BaseLayout {pageTitle} {pageDescription}>
+  <section class="mb-12" data-reveal>
     <div class="text-center max-w-3xl mx-auto">
       <h1 class="font-bold text-3xl text-primary dark:text-primary-dark">
         Bienvenidos a la página de RAVCH 2026!
@@ -33,13 +34,15 @@ const pageTitle = "Rios de Agua Viva Chinandega"
     </div>
   </section>
 
-  <section class="mb-12">
+  <section class="mb-12" data-reveal>
     <h2 class="text-primary dark:text-primary-dark text-2xl font-bold text-center mb-6">Horarios de Culto</h2>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
       <div class="rounded-2xl overflow-hidden shadow-md border border-border dark:border-border-dark transition-all hover:shadow-lg aspect-[4/3]">
         <Image
           src={ banner_morning }
           alt="Horario por la mañana"
+          width={800}
+          height={600}
           class="w-full h-full object-cover"
         />
       </div>
@@ -47,6 +50,8 @@ const pageTitle = "Rios de Agua Viva Chinandega"
         <Image
           src={ banner_night }
           alt="Horario por la noche"
+          width={800}
+          height={600}
           class="w-full h-full object-cover"
         />
       </div>
@@ -59,7 +64,7 @@ const pageTitle = "Rios de Agua Viva Chinandega"
     </div>
   </section>
 
-  <section class="mb-12">
+  <section class="mb-12" data-reveal>
     <h2 class="text-primary dark:text-primary-dark text-2xl font-bold text-center mb-6">Última Transmisión</h2>
     <div class="max-w-3xl mx-auto rounded-2xl p-8 shadow-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark text-center transition-colors duration-300">
       <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-[#1877F2]/20 flex items-center justify-center text-4xl mx-auto mb-4">
@@ -81,7 +86,7 @@ const pageTitle = "Rios de Agua Viva Chinandega"
     </div>
   </section>
 
-  <section>
+  <section data-reveal>
     <VerseDay />
   </section>
 </BaseLayout>
