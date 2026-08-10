@@ -1,53 +1,76 @@
+---
+const API_URL = 'https://api.midvash.com/v1/votd?language=es&version=rvr1960';
+
+let verseText = '';
+let verseRef = '';
+
+try {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  const response = await fetch(API_URL, { signal: controller.signal });
+  clearTimeout(timeoutId);
+  if (response.ok) {
+    const data = await response.json();
+    if (data.text) {
+      verseText = data.text;
+      verseRef = data.reference || '';
+      if (data.version) verseRef += ` (${data.version.toUpperCase()})`;
+    }
+  }
+} catch (e) {
+  // API unreachable at build time — use fallback
+}
+
+if (!verseText) {
+  verseText = 'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.';
+  verseRef = 'Juan 3:16 (RVR1960)';
+}
+---
+
 <div id="verse-of-day" class="max-w-2xl mx-auto my-10 p-6 rounded-2xl bg-surface dark:bg-surface-dark shadow-md border border-border dark:border-border-dark transition-colors duration-300">
   <div class="flex items-center gap-3 mb-4">
     <span class="text-3xl">📖</span>
     <h3 class="text-primary dark:text-primary-dark font-bold text-xl">Versículo del Día</h3>
   </div>
   <div id="verse-content">
-    <div class="animate-pulse space-y-3 py-2">
-      <div class="h-4 bg-border dark:bg-border-dark rounded w-3/4"></div>
-      <div class="h-4 bg-border dark:bg-border-dark rounded w-1/2"></div>
-      <div class="h-4 bg-border dark:bg-border-dark rounded w-5/6"></div>
-      <div class="h-3 bg-border dark:bg-border-dark rounded w-1/4 ml-auto mt-4"></div>
-    </div>
+    <blockquote class="text-text dark:text-text-dark text-lg italic border-l-4 border-accent dark:border-accent-dark pl-4 py-2 leading-relaxed">&ldquo;{verseText}&rdquo;</blockquote>
+    <p class="text-text-muted dark:text-text-muted-dark mt-3 text-right font-semibold">{verseRef}</p>
   </div>
 </div>
 
 <script is:inline data-astro-rerun>
 (function() {
+  var API_URL = 'https://api.midvash.com/v1/votd?language=es&version=rvr1960';
+  var cacheKey = 'ravch_verse';
   var container = document.getElementById('verse-content');
   if (!container) return;
 
-  var cacheKey = 'ravch_verse';
-  var cached = sessionStorage.getItem(cacheKey);
+  var cached = localStorage.getItem(cacheKey);
+  var today = new Date().toDateString();
 
   if (cached) {
     try {
       var parsed = JSON.parse(cached);
-      var ts = parsed._ts || 0;
-      if (Date.now() - ts < 21600000) {
+      if (parsed.date === today) {
         container.innerHTML = parsed.html;
         return;
       }
     } catch(e) {}
   }
 
-  var API_URL = 'https://api-biblia-py.onrender.com/daily/rvr1960';
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function() { controller.abort(); }, 5000);
 
-  fetch(API_URL)
+  fetch(API_URL, { signal: controller.signal })
     .then(function(r) { return r.ok ? r.json() : Promise.reject('HTTP ' + r.status); })
     .then(function(data) {
-      var text = data.text || data.verse || '';
-      var ref = '';
-      if (data.book_name && data.chapter && data.verse) {
-        ref = data.book_name + ' ' + data.chapter + ':' + data.verse;
-        if (data.version) ref += ' (' + data.version.toUpperCase() + ')';
-      }
-      if (!text) { showError(); return; }
+      if (!data.text) return;
+      var ref = data.reference || '';
+      if (data.version) ref += ' (' + data.version.toUpperCase() + ')';
 
       var html =
         '<blockquote class="text-text dark:text-text-dark text-lg italic border-l-4 border-accent dark:border-accent-dark pl-4 py-2 leading-relaxed">&ldquo;' +
-        escapeHtml(text) +
+        escapeHtml(data.text) +
         '&rdquo;</blockquote>' +
         '<p class="text-text-muted dark:text-text-muted-dark mt-3 text-right font-semibold">' +
         escapeHtml(ref) +
@@ -55,16 +78,11 @@
 
       container.innerHTML = html;
       try {
-        sessionStorage.setItem(cacheKey, JSON.stringify({ html: html, _ts: Date.now() }));
+        localStorage.setItem(cacheKey, JSON.stringify({ html: html, date: today }));
       } catch(e) {}
     })
-    .catch(function() { showError(); });
-
-  function showError() {
-    container.innerHTML =
-      '<p class="text-text-muted dark:text-text-muted-dark text-center py-4">' +
-      'No se pudo cargar el versículo de hoy</p>';
-  }
+    .catch(function() {})
+    .finally(function() { clearTimeout(timeoutId); });
 
   function escapeHtml(str) {
     var div = document.createElement('div');

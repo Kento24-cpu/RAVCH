@@ -7,7 +7,6 @@ Sitio web oficial con información del ministerio, eventos, transmisiones y mapa
 
 - [Astro](https://astro.build) — Framework web
 - [Tailwind CSS v4](https://tailwindcss.com) — Estilos
-- [React](https://react.dev) — Componentes interactivos
 - [astro-icon](https://github.com/natemoo-re/astro-icon) — Iconos (Heroicons, MDI)
 
 ## Project Structure
