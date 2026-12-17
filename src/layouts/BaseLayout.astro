@@ -8,12 +8,11 @@ import { ClientRouter } from "astro:transitions";
 const {
   pageTitle,
   pageDescription = "Ministerio Evangelístico Ríos de Agua Viva Chinandega — conoce nuestra misión, visión, eventos y transmisiones en vivo.",
-  pageImage = "/og-image.webp",
+  pageImage = "/og-image.jpg",
   transitionAnimate = "slide"
 } = Astro.props;
 const pathname = Astro.url.pathname;
-const site = new URL(Astro.site);
-const siteOrigin = site.origin;
+const siteOrigin = Astro.site ? new URL(Astro.site).origin : Astro.url.origin;
 const canonicalUrl = siteOrigin + pathname;
 const ogImage = siteOrigin + pageImage;
 ---
@@ -37,7 +36,11 @@ const ogImage = siteOrigin + pageImage;
 		<title>{ pageTitle }</title>
 		<meta name="description" content={pageDescription} />
 		<link rel="canonical" href={canonicalUrl} />
-		<link rel="icon" href="/logo-wb.webp" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#003B73" />
+		<meta property="og:site_name" content="RAVCH" />
+		<meta property="og:locale" content="es_NI" />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={pageDescription} />
 		<meta property="og:image" content={ogImage} />
@@ -62,7 +65,7 @@ const ogImage = siteOrigin + pageImage;
 				<a href="/" class={"font-semibold transition-colors " + (pathname === '/' ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Inicio</a>
 				<a href="/about" class={"font-semibold transition-colors " + (pathname.startsWith('/about') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Sobre nosotros</a>
 				<a href="/eventos" class={"font-semibold transition-colors " + (pathname.startsWith('/eventos') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Eventos</a>
-				<a href="/mapa" class={"font-semibold transition-colors " + (pathname.startsWith('/mapa') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Ubicacion</a>
+				<a href="/mapa" class={"font-semibold transition-colors " + (pathname.startsWith('/mapa') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Ubicación</a>
 				<a href="/social" class={"font-semibold transition-colors " + (pathname.startsWith('/social') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Redes Sociales</a>
 			</nav>
 			<button id="dark-toggle" class="text-2xl text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark transition-colors cursor-pointer" aria-label="Toggle dark mode">
@@ -77,7 +80,7 @@ const ogImage = siteOrigin + pageImage;
 			<Image src={background} alt="" width={1920} height={1080} class="w-full h-full object-cover" />
 			<div class="absolute inset-0 bg-gradient-to-t from-[#0A1128]/90 via-[#0A1128]/40 to-transparent"></div>
 			<div class="absolute bottom-6 left-6 lg:bottom-12 lg:left-12">
-				<h1 class="text-white text-2xl lg:text-4xl font-bold drop-shadow-lg">Ríos de Agua Viva Chinandega</h1>
+				<p class="text-white text-2xl lg:text-4xl font-bold drop-shadow-lg">Ríos de Agua Viva Chinandega</p>
 				<p class="text-white/80 text-sm lg:text-base mt-1">Ministerio Evangelístico</p>
 			</div>
 		</div>
@@ -120,10 +123,25 @@ const ogImage = siteOrigin + pageImage;
 		var sidebar = document.getElementById('sidebar');
 		var openBtn = document.getElementById('sidebar-open');
 		var closeBtn = document.getElementById('sidebar-close');
-		if (openBtn) openBtn.onclick = function() { sidebar?.classList.remove('-translate-x-full'); };
-		if (closeBtn) closeBtn.onclick = function() { sidebar?.classList.add('-translate-x-full'); };
+		function closeSidebar() {
+			if (!sidebar) return;
+			sidebar.classList.add('-translate-x-full');
+			sidebar.setAttribute('inert', '');
+			sidebar.setAttribute('aria-hidden', 'true');
+			if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+		}
+		function openSidebar() {
+			if (!sidebar) return;
+			sidebar.classList.remove('-translate-x-full');
+			sidebar.removeAttribute('inert');
+			sidebar.setAttribute('aria-hidden', 'false');
+			if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+			if (closeBtn) closeBtn.focus();
+		}
+		if (openBtn) openBtn.onclick = openSidebar;
+		if (closeBtn) closeBtn.onclick = closeSidebar;
 		document.querySelectorAll('.sidebar-link').forEach(function(l) {
-			l.onclick = function() { sidebar?.classList.add('-translate-x-full'); };
+			l.onclick = closeSidebar;
 		});
 
 		// Dark mode toggle
@@ -183,6 +201,20 @@ const ogImage = siteOrigin + pageImage;
 		window.__ravchInit = true;
 		document.addEventListener('astro:after-swap', applyTheme);
 		document.addEventListener('astro:page-load', init);
+		document.addEventListener('keydown', function(e) {
+			if (e.key !== 'Escape') return;
+			var sb = document.getElementById('sidebar');
+			if (sb && !sb.classList.contains('-translate-x-full')) {
+				sb.classList.add('-translate-x-full');
+				sb.setAttribute('inert', '');
+				sb.setAttribute('aria-hidden', 'true');
+				var open = document.getElementById('sidebar-open');
+				if (open) {
+					open.setAttribute('aria-expanded', 'false');
+					open.focus();
+				}
+			}
+		});
 	}
 	applyTheme();
 	init();

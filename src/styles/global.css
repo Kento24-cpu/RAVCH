@@ -2,28 +2,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-surface: #FFFFFF;
-  --color-primary: #003B73;
-  --color-accent: #4CC9F0;
-  --color-accent-hover: #3AB8DF;
-  --color-secondary: #005C9D;
-  --color-text: #1A1A2E;
-  --color-text-muted: #6B7280;
-  --color-border: #E5E7EB;
+  --color-surface: #ffffff;
+  --color-primary: #003b73;
+  --color-accent: #4cc9f0;
+  --color-accent-hover: #3ab8df;
+  --color-secondary: #005c9d;
+  --color-text: #1a1a2e;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
 
-  --color-surface-dark: #141D3A;
-  --color-primary-dark: #E0E1DD;
-  --color-accent-dark: #72E5FF;
-  --color-secondary-dark: #1B263B;
-  --color-text-dark: #E0E1DD;
-  --color-text-muted-dark: #9CA3AF;
-  --color-border-dark: #1F2937;
+  --color-surface-dark: #141d3a;
+  --color-primary-dark: #e0e1dd;
+  --color-accent-dark: #72e5ff;
+  --color-secondary-dark: #1b263b;
+  --color-text-dark: #e0e1dd;
+  --color-text-muted-dark: #9ca3af;
+  --color-border-dark: #1f2937;
 }
 
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
 }
 .js [data-reveal].revealed {
   opacity: 1;
