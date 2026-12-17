@@ -44,7 +44,7 @@ const { currentPath = "/" } = Astro.props;
     <a
       href="/"
       aria-label="Ir a la página principal"
-      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " +
+      class={"sidebar-link w-full py-2 px-3 rounded-lg text-left font-semibold flex items-center gap-3 transition-colors " +
         (currentPath === "/"
           ? "bg-accent text-primary"
           : "text-text-dark hover:bg-accent hover:text-primary")}
@@ -55,7 +55,7 @@ const { currentPath = "/" } = Astro.props;
     <a
       href="/about"
       aria-label="Ir a la página Sobre nosotros"
-      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " +
+      class={"sidebar-link w-full py-2 px-3 rounded-lg text-left font-semibold flex items-center gap-3 transition-colors " +
         (currentPath.startsWith("/about")
           ? "bg-accent text-primary"
           : "text-text-dark hover:bg-accent hover:text-primary")}
@@ -66,7 +66,7 @@ const { currentPath = "/" } = Astro.props;
     <a
       href="/eventos"
       aria-label="Ir a la página de Eventos"
-      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " +
+      class={"sidebar-link w-full py-2 px-3 rounded-lg text-left font-semibold flex items-center gap-3 transition-colors " +
         (currentPath.startsWith("/eventos")
           ? "bg-accent text-primary"
           : "text-text-dark hover:bg-accent hover:text-primary")}
@@ -77,7 +77,7 @@ const { currentPath = "/" } = Astro.props;
     <a
       href="/mapa"
       aria-label="Ir a la página del Mapa"
-      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " +
+      class={"sidebar-link w-full py-2 px-3 rounded-lg text-left font-semibold flex items-center gap-3 transition-colors " +
         (currentPath.startsWith("/mapa")
           ? "bg-accent text-primary"
           : "text-text-dark hover:bg-accent hover:text-primary")}
@@ -88,7 +88,7 @@ const { currentPath = "/" } = Astro.props;
     <a
       href="/social"
       aria-label="Ir a la página de Redes Sociales"
-      class={"sidebar-link w-full py-2 px-3 rounded-xl text-left font-semibold flex items-center gap-3 transition-colors " +
+      class={"sidebar-link w-full py-2 px-3 rounded-lg text-left font-semibold flex items-center gap-3 transition-colors " +
         (currentPath.startsWith("/social")
           ? "bg-accent text-primary"
           : "text-text-dark hover:bg-accent hover:text-primary")}
@@ -102,7 +102,7 @@ const { currentPath = "/" } = Astro.props;
 
   <button
     id="sidebar-dark-toggle"
-    class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl text-text-dark font-semibold transition-colors hover:bg-accent hover:text-primary cursor-pointer"
+    class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg text-text-dark font-semibold transition-colors hover:bg-accent hover:text-primary cursor-pointer"
   >
     <Icon name="mdi:weather-night" class="icon-moon w-5 h-5" />
     <Icon name="mdi:white-balance-sunny" class="icon-sun hidden w-5 h-5" />

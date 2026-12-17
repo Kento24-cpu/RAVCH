@@ -14,9 +14,9 @@ interface Props {
 const { icon, title, badge, date, time, location, description } = Astro.props;
 ---
 
-<div class="rounded-2xl p-6 bg-surface dark:bg-surface-dark shadow-md border border-border dark:border-border-dark transition-all hover:shadow-lg">
+<div class="rounded-xl p-6 bg-surface dark:bg-surface-dark shadow-sm border border-border dark:border-border-dark transition-all">
   <div class="flex items-start gap-4">
-    <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center text-2xl">
+    <div class="flex-shrink-0 w-14 h-14 rounded-lg bg-accent/20 flex items-center justify-center text-2xl">
       <Icon name={icon} class="text-accent" />
     </div>
     <div class="flex-1 min-w-0">

@@ -3,7 +3,7 @@ import Footer from "../components/Footer.astro";
 import MobileSideBar from "../components/MobileSideBar.astro";
 import { Image } from "astro:assets"
 import { Icon } from "astro-icon/components";
-import background from "../assets/background-wl1.webp"
+import logo from "../assets/logo.webp"
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/hanken-grotesk";
 import "../styles/global.css"
@@ -80,14 +80,15 @@ const ogImage = siteOrigin + pageImage;
 		<MobileSideBar currentPath={pathname} />
 
 		<!-- HERO -->
-		<div class="relative w-full h-[35vh] lg:h-[55vh] overflow-hidden">
-			<Image src={background} alt="" width={1920} height={1080} class="w-full h-full object-cover" />
-			<div class="absolute inset-0 bg-gradient-to-t from-[#0A1128]/90 via-[#0A1128]/40 to-transparent"></div>
-			<div class="hero-intro absolute bottom-6 left-6 lg:bottom-12 lg:left-12">
-				<p class="text-white text-2xl lg:text-4xl font-bold drop-shadow-lg">Ríos de Agua Viva Chinandega</p>
-				<p class="text-white/80 text-sm lg:text-base mt-1">Ministerio Evangelístico</p>
+		<section class="bg-primary dark:bg-[#0A1128] text-white">
+			<div class="mx-auto max-w-6xl px-6 lg:px-8 py-12 lg:py-16 flex items-center gap-6 lg:gap-10">
+				<Image src={logo} alt="Emblema del Ministerio Ríos de Agua Viva Chinandega" width={96} height={96} class="w-16 h-16 lg:w-24 lg:h-24 shrink-0 rounded-full bg-white/5 ring-1 ring-white/15" />
+				<div class="hero-intro">
+					<p class="text-accent-dark text-xs lg:text-sm font-semibold tracking-wide">Ministerio Evangelístico</p>
+					<p class="font-display text-3xl lg:text-5xl font-semibold leading-[1.05] mt-1">Ríos de Agua Viva Chinandega</p>
+				</div>
 			</div>
-		</div>
+		</section>
 
 		<main class="max-w-6xl mx-auto px-4 py-8" transition:animate={transitionAnimate}>
 			<slot />
@@ -96,7 +97,7 @@ const ogImage = siteOrigin + pageImage;
 		<Footer />
 
 		<button id="scroll-top"
-			class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-xl bg-accent text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-accent-hover cursor-pointer"
+			class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-lg bg-accent text-white shadow-sm flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-accent-hover cursor-pointer"
 			aria-label="Volver arriba">
 			<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
 				<path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
