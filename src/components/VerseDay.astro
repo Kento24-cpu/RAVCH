@@ -19,7 +19,9 @@ try {
     }
   }
 } catch (e) {
-  // API unreachable at build time — use fallback
+  console.warn(
+    "[VerseDay] No se pudo obtener el versículo en build time; se usa el texto de respaldo.",
+  );
 }
 
 if (!verseText) {

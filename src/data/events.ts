@@ -6,6 +6,7 @@ export interface EventData {
   time: string;
   location: string;
   description: string;
+  day?: string;
 }
 
 export const events: EventData[] = [
@@ -23,6 +24,7 @@ export const events: EventData[] = [
     icon: "heroicons:heart-20-solid",
     title: "Culto de Rodillas",
     badge: "Semanal",
+    day: "Jueves",
     date: "Todos los jueves",
     time: "5:00 PM",
     location: "Chinandega, Nicaragua",
@@ -33,6 +35,7 @@ export const events: EventData[] = [
     icon: "heroicons:book-open-20-solid",
     title: "Escuela Dominical",
     badge: "Semanal",
+    day: "Domingo",
     date: "Todos los domingos",
     time: "10:00 AM",
     location: "Chinandega, Nicaragua",
@@ -43,6 +46,7 @@ export const events: EventData[] = [
     icon: "heroicons:fire-20-solid",
     title: "Culto de Fe Viva",
     badge: "Semanal",
+    day: "Domingo",
     date: "Todos los domingos",
     time: "4:00 PM",
     location: "Chinandega, Nicaragua",

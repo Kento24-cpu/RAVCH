@@ -1,16 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import VerseDay from "../components/VerseDay.astro"
+import { events, type EventData } from "../data/events"
 import { Icon } from "astro-icon/components";
 
 const pageTitle = "Ríos de Agua Viva Chinandega"
 const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua Viva Chinandega. Conoce nuestros horarios de culto, transmisiones en vivo y versículo del día."
 
-const horarios = [
-  { dia: "Jueves", hora: "5:00 PM", nombre: "Culto de Rodillas" },
-  { dia: "Domingo", hora: "10:00 AM", nombre: "Escuela Dominical" },
-  { dia: "Domingo", hora: "4:00 PM", nombre: "Culto de Fe Viva" },
-];
+const horarios = events
+  .filter((e): e is EventData & { day: string } => Boolean(e.day))
+  .map((e) => ({ dia: e.day, hora: e.time, nombre: e.title }));
 ---
 
 <BaseLayout {pageTitle} {pageDescription}>

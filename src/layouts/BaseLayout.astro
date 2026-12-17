@@ -25,7 +25,8 @@ const ogImage = siteOrigin + pageImage;
 		<script is:inline>
 		(function() {
 			document.documentElement.classList.add('js');
-			var saved = localStorage.getItem('theme');
+			var saved = null;
+			try { saved = localStorage.getItem('theme'); } catch (e) {}
 			var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 			if (saved === 'dark' || (!saved && prefersDark)) {
 				document.documentElement.classList.add('dark');
@@ -61,7 +62,7 @@ const ogImage = siteOrigin + pageImage;
 		<!-- DESKTOP HEADER -->
 		<header class="fixed top-0 left-0 right-0 z-50 hidden lg:flex items-center justify-between px-8 py-3 bg-surface/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-border dark:border-border-dark">
 			<div class="flex items-center gap-3">
-				<img src="/logo-wb.webp" alt="RAVCH" class="size-9">
+				<img src="/logo-wb.webp" alt="" class="size-9">
 				<span class="font-bold text-primary dark:text-primary-dark text-lg">RAVCH</span>
 			</div>
 			<nav class="flex items-center gap-8">
@@ -71,7 +72,7 @@ const ogImage = siteOrigin + pageImage;
 				<a href="/mapa" class={"font-semibold transition-colors " + (pathname.startsWith('/mapa') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Ubicación</a>
 				<a href="/social" class={"font-semibold transition-colors " + (pathname.startsWith('/social') ? 'text-accent dark:text-accent-dark' : 'text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark')}>Redes Sociales</a>
 			</nav>
-			<button id="dark-toggle" class="text-2xl text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark transition-colors cursor-pointer" aria-label="Cambiar tema">
+			<button id="dark-toggle" class="text-2xl text-text dark:text-text-dark hover:text-accent dark:hover:text-accent-dark transition-colors cursor-pointer" aria-label="Cambiar tema" aria-pressed="false">
 				<Icon name="mdi:weather-night" class="icon-moon w-6 h-6" />
 				<Icon name="mdi:white-balance-sunny" class="icon-sun hidden w-6 h-6" />
 			</button>
@@ -109,7 +110,8 @@ const ogImage = siteOrigin + pageImage;
 <script is:inline data-astro-rerun>
 (function() {
 	function applyTheme() {
-		var saved = localStorage.getItem('theme');
+		var saved = null;
+		try { saved = localStorage.getItem('theme'); } catch (e) {}
 		var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 		var isDark = saved === 'dark' || (!saved && prefersDark);
 		document.documentElement.classList.toggle('dark', isDark);
@@ -123,6 +125,9 @@ const ogImage = siteOrigin + pageImage;
 		document.querySelectorAll('.icon-sun').forEach(function(el) {
 			el.classList.toggle('hidden', !isDark);
 		});
+		document.querySelectorAll('#dark-toggle, #sidebar-dark-toggle').forEach(function(el) {
+			el.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+		});
 	}
 
 	function init() {
@@ -135,7 +140,10 @@ const ogImage = siteOrigin + pageImage;
 			sidebar.classList.add('-translate-x-full');
 			sidebar.setAttribute('inert', '');
 			sidebar.setAttribute('aria-hidden', 'true');
-			if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+			if (openBtn) {
+				openBtn.setAttribute('aria-expanded', 'false');
+				openBtn.focus();
+			}
 		}
 		function openSidebar() {
 			if (!sidebar) return;
@@ -159,25 +167,17 @@ const ogImage = siteOrigin + pageImage;
 			var html = document.documentElement;
 			html.classList.toggle('dark');
 			syncIcons();
-			localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+			try {
+				localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+			} catch (e) {}
 		}
 
 		if (toggle) toggle.onclick = handleToggle;
 		if (sToggle) sToggle.onclick = handleToggle;
 
-		// Scroll-to-top button
+		// Scroll-to-top button (the scroll listener itself is attached once, below)
 		var scrollBtn = document.getElementById('scroll-top');
 		if (scrollBtn) {
-			var scrollHandler = function() {
-				if (window.scrollY > 300) {
-					scrollBtn.classList.remove('opacity-0', 'invisible');
-					scrollBtn.classList.add('opacity-100', 'visible');
-				} else {
-					scrollBtn.classList.add('opacity-0', 'invisible');
-					scrollBtn.classList.remove('opacity-100', 'visible');
-				}
-			};
-			window.addEventListener('scroll', scrollHandler, { passive: true });
 			scrollBtn.onclick = function() {
 				window.scrollTo({ top: 0, behavior: 'smooth' });
 			};
@@ -190,6 +190,17 @@ const ogImage = siteOrigin + pageImage;
 		window.__ravchInit = true;
 		document.addEventListener('astro:after-swap', applyTheme);
 		document.addEventListener('astro:page-load', init);
+		window.addEventListener('scroll', function() {
+			var btn = document.getElementById('scroll-top');
+			if (!btn) return;
+			if (window.scrollY > 300) {
+				btn.classList.remove('opacity-0', 'invisible');
+				btn.classList.add('opacity-100', 'visible');
+			} else {
+				btn.classList.add('opacity-0', 'invisible');
+				btn.classList.remove('opacity-100', 'visible');
+			}
+		}, { passive: true });
 		document.addEventListener('keydown', function(e) {
 			if (e.key !== 'Escape') return;
 			var sb = document.getElementById('sidebar');

@@ -76,6 +76,12 @@
     scroll-behavior: auto !important;
   }
 
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   .hero-intro > * {
     animation: none;
   }
