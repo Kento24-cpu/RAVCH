@@ -18,6 +18,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@iconify-json/heroicons": "^1.2.3",
     "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/vite": "^4.3.5",

@@ -12,8 +12,8 @@ const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua 
 ---
 
 <BaseLayout {pageTitle} {pageDescription}>
-  <section class="mb-12" data-reveal>
-    <div class="text-center max-w-3xl mx-auto">
+  <section class="mb-12">
+    <div class="max-w-3xl mx-auto">
       <h1 class="font-bold text-3xl text-primary dark:text-primary-dark">
         Bienvenidos a la página de RAVCH 2026!
       </h1>
@@ -24,7 +24,7 @@ const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua 
         les da la bienvenida a su página web oficial donde conocerá sobre la <b>Misión</b>,
         <b>Visión</b> y <b>objetivo principal</b> de nuestro ministerio.
         <br><br>
-        También conocerá sobre nuestros eventos y transmisiones en vivo en nuestra página de Facebook
+        También conocerá sobre nuestros eventos y transmisiones en vivo en nuestra página de Facebook{" "}
         <a
           href="https://www.facebook.com/Riosdeaguavivachinandega"
           class="cursor-pointer transition-all hover:text-accent dark:hover:text-accent-dark hover:border-b-2 border-accent dark:border-accent-dark font-bold"
@@ -35,7 +35,7 @@ const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua 
     </div>
   </section>
 
-  <section class="mb-12" data-reveal>
+  <section class="mb-12">
     <h2 class="text-primary dark:text-primary-dark text-2xl font-bold text-center mb-6">Horarios de Culto</h2>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
       <div class="rounded-2xl overflow-hidden shadow-md border border-border dark:border-border-dark transition-all hover:shadow-lg aspect-[4/3]">
@@ -68,7 +68,7 @@ const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua 
     </div>
   </section>
 
-  <section class="mb-12" data-reveal>
+  <section class="mb-12">
     <h2 class="text-primary dark:text-primary-dark text-2xl font-bold text-center mb-6">Última Transmisión</h2>
     <div class="max-w-3xl mx-auto rounded-2xl p-8 shadow-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark text-center transition-colors duration-300">
       <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-[#1877F2]/20 flex items-center justify-center text-4xl mx-auto mb-4">
@@ -82,7 +82,7 @@ const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua 
         href="https://www.facebook.com/Riosdeaguavivachinandega"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1877F2] text-white font-semibold hover:bg-[#166fe5] transition-all hover:scale-105 shadow-md"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1877F2] text-white font-semibold hover:bg-[#166fe5] transition-all shadow-md"
       >
         <Icon name="mdi:facebook" class="text-xl" />
         Ver en Facebook
@@ -90,7 +90,7 @@ const pageDescription = "Bienvenidos al Ministerio Evangelístico Ríos de Agua 
     </div>
   </section>
 
-  <section data-reveal>
+  <section>
     <VerseDay />
   </section>
 </BaseLayout>

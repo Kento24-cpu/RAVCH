@@ -9,13 +9,12 @@ interface Props {
   time: string;
   location: string;
   description: string;
-  revealDelay?: string;
 }
 
-const { icon, title, badge, date, time, location, description, revealDelay = "0" } = Astro.props;
+const { icon, title, badge, date, time, location, description } = Astro.props;
 ---
 
-<div class="rounded-2xl p-6 bg-surface dark:bg-surface-dark shadow-md border border-border dark:border-border-dark transition-all hover:shadow-lg hover:-translate-y-1" data-reveal data-reveal-delay={revealDelay}>
+<div class="rounded-2xl p-6 bg-surface dark:bg-surface-dark shadow-md border border-border dark:border-border-dark transition-all hover:shadow-lg">
   <div class="flex items-start gap-4">
     <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center text-2xl">
       <Icon name={icon} class="text-accent" />

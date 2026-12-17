@@ -6,7 +6,6 @@ export interface EventData {
   time: string;
   location: string;
   description: string;
-  revealDelay?: string;
 }
 
 export const events: EventData[] = [
@@ -19,7 +18,6 @@ export const events: EventData[] = [
     location: "Chinandega, Nicaragua",
     description:
       "Estamos preparando nuevos eventos para la congregación. Permanece atento a nuestras redes sociales para más información.",
-    revealDelay: "0",
   },
   {
     icon: "heroicons:heart-20-solid",
@@ -30,7 +28,6 @@ export const events: EventData[] = [
     location: "Chinandega, Nicaragua",
     description:
       "Un espacio de oración e intimidad con Dios. Te invitamos a postrarte ante Su presencia.",
-    revealDelay: "100",
   },
   {
     icon: "heroicons:book-open-20-solid",
@@ -41,7 +38,6 @@ export const events: EventData[] = [
     location: "Chinandega, Nicaragua",
     description:
       "Aprendiendo juntos la palabra de Dios para crecer en fe y conocimiento.",
-    revealDelay: "200",
   },
   {
     icon: "heroicons:fire-20-solid",
@@ -52,6 +48,5 @@ export const events: EventData[] = [
     location: "Chinandega, Nicaragua",
     description:
       "Un culto lleno del poder del Espíritu Santo para avivar nuestra fe.",
-    revealDelay: "300",
   },
 ];
